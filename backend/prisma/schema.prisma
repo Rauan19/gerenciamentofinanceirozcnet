@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  password_hash String  @map("password_hash")
+  created_at   DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model Category {
+  id         Int       @id @default(autoincrement())
+  name       String
+  type       String    // 'income' or 'expense'
+  created_at DateTime  @default(now()) @map("created_at")
+  
+  transactions Transaction[]
+
+  @@map("categories")
+}
+
+model Account {
+  id         Int       @id @default(autoincrement())
+  name       String
+  balance    Float     @default(0)
+  created_at DateTime  @default(now()) @map("created_at")
+  
+  transactions Transaction[]
+
+  @@map("accounts")
+}
+
+model Transaction {
+  id          Int       @id @default(autoincrement())
+  date        String    // YYYY-MM-DD format
+  amount      Float
+  type        String    // 'income' or 'expense'
+  category_id Int?      @map("category_id")
+  account_id  Int?      @map("account_id")
+  description String?
+  receipt_url String?   @map("receipt_url")
+  created_at  DateTime  @default(now()) @map("created_at")
+  
+  category Category? @relation(fields: [category_id], references: [id], onDelete: SetNull)
+  account  Account?  @relation(fields: [account_id], references: [id], onDelete: SetNull)
+
+  @@index([date])
+  @@index([type])
+  @@index([category_id])
+  @@map("transactions")
+}

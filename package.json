@@ -1,0 +1,16 @@
+{
+  "name": "gerenciamento-financeiro",
+  "version": "1.0.0",
+  "description": "Sistema de Gerenciamento Financeiro",
+  "main": "index.js",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
+
+
